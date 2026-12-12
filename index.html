@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nicole • 15 anos</title>
+<meta name="theme-color" content="#d4146a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hib" viewBox="0 0 100 100">
+      <g fill="currentColor">
+        <path id="p" d="M50 50C28 44 22 14 50 3c28 11 22 41 0 47z"/>
+        <use href="#p" transform="rotate(72 50 50)"/><use href="#p" transform="rotate(144 50 50)"/>
+        <use href="#p" transform="rotate(216 50 50)"/><use href="#p" transform="rotate(288 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="11" fill="#7a0a2a" opacity=".55"/>
+      <path d="M50 50V20" stroke="#f6c445" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="50" cy="19" r="3.5" fill="#f6c445"/><circle cx="45" cy="25" r="2" fill="#ffe08a"/><circle cx="55" cy="25" r="2" fill="#ffe08a"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 60 120">
+      <path d="M30 118C2 80 4 30 30 2c26 28 28 78 0 116z" fill="#1d7a4b"/>
+      <path d="M30 112V12" stroke="#0f5a34" stroke-width="2" fill="none"/>
+      <path d="M30 40L14 28M30 62L12 48M30 84L16 70M30 40l16-12M30 62l18-14M30 84l14-14" stroke="#2f9a63" stroke-width="1.4" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="fx" aria-hidden="true"></div>
+
+<button id="music" class="music" aria-label="Tocar ou pausar música" hidden>
+  <svg id="icoPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  <svg id="icoPause" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+</button>
+
+<div class="stage">
+  <!-- ENVELOPE -->
+  <section id="envelope" class="screen env-screen">
+    <div class="flora" data-flora="envelope"></div>
+    <div class="env" id="env">
+      <div class="letter"><span class="script">Nicole</span></div>
+      <div class="env-front">
+        <p class="script env-name" data-bind="name">Nicole</p>
+        <p class="env-sub">Meus 15 anos</p>
+      </div>
+      <div class="flap"></div>
+      <button class="seal" id="seal" aria-label="Abrir convite">N</button>
+    </div>
+    <p class="hint">Toque para abrir o convite</p>
+  </section>
+
+  <!-- CONVITE -->
+  <section id="invite" class="screen hidden">
+    <div class="page">
+      <div class="flora" data-flora="top"></div>
+      <div class="content">
+        <p class="age rise" style="--d:.2s">15 anos</p>
+        <h1 class="script name rise" style="--d:.5s" data-bind="name">Nicole</h1>
+        <p class="txt rise" style="--d:.9s">Um dia para celebrar sonhos, sorrisos e um novo capítulo da minha história.</p>
+        <p class="txt rise" style="--d:1.1s"><em>Espero você para viver esse momento comigo!</em></p>
+        <div class="date rise" style="--d:1.4s">
+          <p class="month">JANEIRO</p>
+          <p class="day">SÁBADO <i>|</i> 09 <i>|</i> ÀS 11:00</p>
+          <p class="year">2027</p>
+          <p class="venue">Local: <span data-bind="venue">A2 Recepções</span></p>
+        </div>
+
+        <div class="actions rise" style="--d:1.7s">
+          <a class="act" id="btnMap" href="https://www.google.com/maps/search/?api=1&query=Rua+da+Gloria+2668+Paulista+PE+53401640" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização no Google Maps"><span class="circle"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></span><b>Local</b><small data-bind="venue">A2 Recepções</small></a>
+          <a class="act" id="btnRsvp" href="https://wa.me/5581991881368" target="_blank" rel="noopener noreferrer" aria-label="Confirmar presença pelo WhatsApp"><span class="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.8 12.4l3 3 5.6-6.2"/></svg></span><b>Confirmar presença</b></a>
+          <button class="act" id="btnGift"><span class="circle"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C9 8 7 6.500 8 5s4 0 4 3zM12 8c3 0 5-1.5 4-3s-4 0-4 3z"/></svg></span><b>Sugestões de presentes</b></button>
+        </div>
+
+        <div class="count rise" style="--d:2s">
+          <p class="faltam script">Faltam</p>
+          <div id="countdown" class="cd">
+            <div><strong id="cdD">00</strong><small>dias</small></div><span>:</span>
+            <div><strong id="cdH">00</strong><small>horas</small></div><span>:</span>
+            <div><strong id="cdM">00</strong><small>min</small></div><span>:</span>
+            <div><strong id="cdS">00</strong><small>seg</small></div>
+          </div>
+          <p id="cdDone" class="script done" hidden>Chegou o grande dia!</p>
+        </div>
+
+        <footer class="foot rise" style="--d:2.3s">
+          <p>Conto com sua presença!</p>
+          <p class="script sign">Com carinho, <span data-bind="name">Nicole</span>.</p>
+        </footer>
+      </div>
+      <div class="flora" data-flora="bottom"></div>
+    </div>
+  </section>
+
+  <!-- PRESENTES -->
+  <section id="gifts" class="screen hidden">
+    <div class="page">
+      <div class="flora" data-flora="top"></div>
+      <div class="content">
+        <h2 class="script gtitle" data-gtitle>Sugestões de presentes</h2>
+        <p class="txt gmsg">Sua presença é o meu maior presente! Mas, caso queira me presentear, aqui estão algumas sugestões.</p>
+        <div id="giftGrid" class="grid"></div>
+        <button class="back" id="btnBack" aria-label="Voltar ao convite"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>VOLTAR AO CONVITE</button>
+      </div>
+      <div class="flora" data-flora="bottom"></div>
+    </div>
+  </section>
+</div>
+
+<audio id="audio" loop preload="none"></audio>
+<script src="script.js"></script>
+</body>
+</html>
